@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In - MDAN Clothing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+
+  <!-- Overlay -->
+  <div class="auth-overlay"></div>
+
+  <div class="auth-container">
+    <h2>Log In</h2>
+
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <select id="loginRole">
+      <option value="customer">Customer</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button onclick="login()">Log In</button>
+
+    <p class="switch-text">
+      Don't have an account? <a href="{{ url_for('register') }}">Register here</a>
+    </p>
+
+    <p id="loginMessage" class="message"></p>
+  </div>
+
+  <script>
+    async function login() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const role = document.getElementById('loginRole').value;
+      const msg = document.getElementById('loginMessage');
+
+      if (!email || !password) {
+        msg.textContent = "Please fill in all fields!";
+        msg.style.color = "#b22222";
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, role })
+        });
+
+        // Check if response is JSON
+        const contentType = response.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+          const text = await response.text();
+          msg.textContent = "Server error. Please try again.";
+          msg.style.color = "#b22222";
+          console.error('Non-JSON response:', text);
+          return;
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+          msg.textContent = "Login successful!";
+          msg.style.color = "#7d5212";
+          setTimeout(() => {
+            if (role === "admin") {
+              window.location.href = "{{ url_for('admin_dashboard') }}";
+            } else {
+              window.location.href = "{{ url_for('user_dashboard') }}";
+            }
+          }, 800);
+        } else {
+          msg.textContent = data.message || "Invalid credentials!";
+          msg.style.color = "#b22222";
+        }
+      } catch (error) {
+        msg.textContent = "Error: " + error.message;
+        msg.style.color = "#b22222";
+        console.error('Login error:', error);
+      }
+    }
+  </script>
+
+</body>
+</html>

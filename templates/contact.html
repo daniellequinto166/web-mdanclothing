@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact MDAN Clothing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">MDAN CLOTHING</div>
+        <div class="navbar-links">
+                 <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('about') }}">About Us</a>
+                <a href="{{ url_for('clothes') }}">Clothes</a>
+                <a href="{{ url_for('shop') }}">Shop</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Contact MDAN Clothing</h1>
+        <p>We'd love to hear from you! Feel free to reach out to us with any questions, feedback, or inquiries.</p>
+
+        <form class="contact-form" method="POST" action="/contact">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        {% if submitted %}
+        <p style="margin-top: 20px; color: green;">
+            Thank you, {{ name }}! Your message has been received.
+        </p>
+        {% endif %}
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="brand">MDAN Clothing</p>
+            <p class="tagline">Elevating everyday fashion for Women, Men & Kids</p>
+            <p class="copyright">&copy; 2025 MDAN Clothing. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

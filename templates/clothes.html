@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDAN Clothing - Clothes</title>
+
+    <!-- Link to CSS and JS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='clothes.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <div class="navbar">
+        <div class="logo">👗 MDAN CLOTHING</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for fashion...">
+        </div>
+        <div class="navbar-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('clothes') }}" class="active">Clothes</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('shop') }}">Shop</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+        <p class="description">"Fashion is instant language."</p>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" data-category="women">WOMEN</div>
+            <div class="tab" data-category="men">MEN</div>
+            <div class="tab" data-category="kids">KIDS</div>
+        </div>
+
+        <!-- WOMEN -->
+        <div id="women" class="category-container active">
+            <div class="category-row">
+                <div class="category">
+                    <img src="{{ url_for('static', filename='images/linen1.jpg') }}" alt="Linen Outfit">
+                    <p>LINEN</p>
+                </div>
+                <div class="category">
+                    <img src="{{ url_for('static', filename='images/shorts1.jpg') }}" alt="Stylish Shorts">
+                    <p>SHORTS</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEN -->
+        <div id="men" class="category-container">
+            <div class="category-row">
+                <div class="category">
+                    <img src="{{ url_for('static', filename='images/casual.jpg') }}" alt="Men Casual">
+                    <p>CASUAL</p>
+                </div>
+                <div class="category">
+                    <img src="{{ url_for('static', filename='images/formal.jpg') }}" alt="Men Formal">
+                    <p>FORMAL</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- KIDS -->
+        <div id="kids" class="category-container">
+            <div class="category-row">
+                <div class="category">
+                    <img src="{{ url_for('static', filename='images/caskids.jpg') }}" alt="Kids Playwear">
+                    <p>PLAYWEAR</p>
+                </div>
+                <div class="category">
+                    <img src="{{ url_for('static', filename='images/casualkids.jpg') }}" alt="Kids Casual">
+                    <p>CASUAL</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2025 MDAN Clothing | Designed with ❤️ by Danielle</p>
+
+    </footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - MDAN Clothing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='checkout.css') }}">
+  <script defer src="{{ url_for('static', filename='checkout.js') }}"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+      <div class="logo">MDAN CLOTHING</div>
+      <div class="nav-links">
+          <a href="{{ url_for('home') }}">Home</a>
+          <a href="{{ url_for('about') }}">About</a>
+          <a href="{{ url_for('clothes') }}">Clothes</a>
+          <a href="{{ url_for('shop') }}">Shop</a>
+          <a href="{{ url_for('contact') }}">Contact</a>
+          <a href="{{ url_for('cart') }}">Cart 🛒</a>
+      </div>
+  </div>
+
+  <!-- CHECKOUT CONTAINER -->
+  <div class="checkout-container">
+      <h1>Checkout</h1>
+
+      <!-- CART ITEMS -->
+      <div class="cart-section">
+          <h2>Your Cart</h2>
+          <table>
+              <thead>
+                  <tr>
+                      <th>Item</th>
+                      <th>Price</th>
+                      <th>Quantity</th>
+                      <th>Total</th>
+                  </tr>
+              </thead>
+              <tbody id="cartTable"></tbody>
+          </table>
+          <p class="cart-total">Grand Total: ₱<span id="grandTotal">0</span></p>
+      </div>
+
+      <!-- SHIPPING INFO -->
+      <div class="shipping-section">
+          <h2>Shipping Information</h2>
+          <input type="text" id="shipName" placeholder="Full Name" required>
+          <input type="email" id="shipEmail" placeholder="Email" required>
+          <input type="text" id="shipAddress" placeholder="Address" required>
+          <input type="text" id="shipContact" placeholder="Contact Number" required>
+      </div>
+
+      <!-- PAYMENT INFO -->
+      <div class="payment-section">
+          <h2>Payment Method</h2>
+          <select id="paymentMethod">
+              <option value="cod">Cash on Delivery</option>
+              <option value="gcash">Gcash</option>
+              <option value="bank">Bank Transfer</option>
+          </select>
+      </div>
+
+      <button id="placeOrderBtn">Place Order</button>
+      <p id="checkoutMessage" class="message"></p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - MDAN Clothing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin_dashboard.css') }}">
+  <script defer src="{{ url_for('static', filename='admin_dashboard.js') }}"></script>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <h1>Admin Dashboard</h1>
+
+    <!-- OVERVIEW / STATS -->
+    <div class="dashboard-cards">
+      <div class="card">
+        <h2>Total Products</h2>
+        <p id="totalProducts">0</p>
+      </div>
+      <div class="card">
+        <h2>Total Orders</h2>
+        <p id="totalOrders">0</p>
+      </div>
+      <div class="card">
+        <h2>Total Customers</h2>
+        <p id="totalCustomers">0</p>
+      </div>
+      <div class="card">
+        <h2>Out-of-Stock Items</h2>
+        <p id="outOfStock">0</p>
+      </div>
+    </div>
+
+    <!-- USERS LIST -->
+    <div class="section">
+      <h2>Registered Users</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="usersTable"></tbody>
+      </table>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="section">
+      <h2>Orders</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTable"></tbody>
+      </table>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="section">
+      <h2>Customer Feedback</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="feedbackTable"></tbody>
+      </table>
+    </div>
+
+    <button onclick="logout()">Log Out</button>
+
+
+  </div>
+
+</body>
+</html>

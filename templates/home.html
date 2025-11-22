@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDAN Clothing - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+
+</head>
+   <body style="background: url('{{ url_for('static', filename='images/background1.jpg') }}') no-repeat center center fixed; background-size: cover;">
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <div class="navbar">
+        <div class="logo">MDAN CLOTHING</div>
+        <div class="navbar-links">
+            <a href="{{ url_for('home') }}" class="active">Home</a>
+            <a href="{{ url_for('clothes') }}">Clothes</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('shop') }}">Shop</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="hero-section">
+        <div class="overlay"></div> <!-- optional dark overlay for text readability -->
+        <h1>Welcome to MDAN Clothing</h1>
+        <p>Elevating everyday fashion for Women, Men & Kids</p>
+        <div class="auth-buttons">
+            <a href="{{ url_for('login') }}" class="btn login-btn">Log In</a>
+            <a href="{{ url_for('register') }}" class="btn register-btn">Register</a>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-container">
+            <p class="footer-title">MDAN Clothing</p>
+            <p class="footer-subtitle">Your style, your statement.</p>
+            <p class="copyright">&copy; 2025 MDAN Clothing. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

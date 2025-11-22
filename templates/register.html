@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - MDAN Clothing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+
+  <!-- Overlay -->
+  <div class="auth-overlay"></div>
+
+  <div class="auth-container">
+    <h2>Create an Account</h2>
+
+    <input type="text" id="regName" placeholder="Full Name" required>
+    <input type="email" id="regEmail" placeholder="Email" required>
+    <input type="text" id="regAddress" placeholder="Address" required>
+    <input type="text" id="regContact" placeholder="Contact Number" required>
+    <input type="password" id="regPassword" placeholder="Password" required>
+    <input type="password" id="regConfirm" placeholder="Confirm Password" required>
+    <select id="regRole" style="display: none;">
+      <option value="customer" selected>Customer</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button onclick="register()">Register</button>
+
+    <p class="switch-text">
+      Already have an account? <a href="{{ url_for('login') }}">Log In here</a>
+    </p>
+
+    <p id="registerMessage" class="message"></p>
+  </div>
+
+  <script>
+    async function register() {
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const address = document.getElementById('regAddress').value.trim();
+      const contact = document.getElementById('regContact').value.trim();
+      const password = document.getElementById('regPassword').value.trim();
+      const confirm = document.getElementById('regConfirm').value.trim();
+      const role = document.getElementById('regRole').value || 'customer';
+      const msg = document.getElementById('registerMessage');
+
+      if (password !== confirm) {
+        msg.textContent = "Passwords do not match!";
+        msg.style.color = "#b22222";
+        return;
+      }
+
+      if (!name || !email || !address || !contact) {
+        msg.textContent = "Please fill all fields!";
+        msg.style.color = "#b22222";
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, address, contact, role })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          msg.textContent = "Registration successful! Redirecting...";
+          msg.style.color = "#7d5212";
+          setTimeout(() => {
+            window.location.href = "{{ url_for('user_dashboard') }}";
+          }, 1000);
+        } else {
+          msg.textContent = data.message || "Registration failed!";
+          msg.style.color = "#b22222";
+        }
+      } catch (error) {
+        msg.textContent = "Error: " + error.message;
+        msg.style.color = "#b22222";
+      }
+    }
+  </script>
+
+</body>
+</html>

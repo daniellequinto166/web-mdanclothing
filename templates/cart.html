@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart & Checkout - MDAN Clothing</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='cart.css') }}">
+<script defer src="{{ url_for('static', filename='cart.js') }}"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>🛒 Your MDAN Cart</h1>
+
+    <div id="cartItems" class="cart-items"></div>
+
+
+
+    <h2>Shipping & Payment Information</h2>
+    <form id="checkoutForm" class="checkout-form">
+        <input type="text" id="fullName" placeholder="Full Name" required>
+        <input type="text" id="address" placeholder="Address" required>
+        <input type="text" id="contact" placeholder="Contact Number" required>
+        <select id="paymentMethod" required>
+            <option value="">Select Payment Method</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="GCash">GCash</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+        <button type="submit" class="place-order-btn">Place Order</button>
+    </form>
+</div>
+
+</body>
+</html>

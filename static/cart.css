@@ -1,0 +1,172 @@
+/* ============ GLOBAL STYLING ============ */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #3b2f2f; /* dark brown background */
+  color: #f7e7ce; /* soft golden text */
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  background-color: #5a4633; /* medium brown */
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 850px;
+  margin: 0 auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+h1, h2 {
+  text-align: center;
+  color: #ffcf6c; /* gold */
+  margin-bottom: 20px;
+}
+
+/* ============ CART ITEM CARD ============ */
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  background-color: #4b3621; /* dark brown card */
+  border-radius: 12px;
+  margin: 20px 0;
+  padding: 15px;
+  gap: 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.cart-item:hover {
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(255, 207, 108, 0.3);
+}
+
+/* ============ IMAGE STYLING ============ */
+.cart-image {
+  width: 160px;
+  height: 160px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid #ffcf6c; /* gold border */
+  background-color: #3b2f2f;
+}
+
+/* ============ PRODUCT DETAILS ============ */
+.cart-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: #5a4633;
+  border-radius: 10px;
+  padding: 15px;
+  color: #fff9f0;
+}
+
+.cart-details h3 {
+  font-size: 1.2rem;
+  color: #ffcf6c;
+  margin-bottom: 10px;
+}
+
+.cart-details p {
+  margin: 5px 0;
+  color: #ffddb3;
+  font-size: 0.95rem;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  color: #ffcf6c;
+  font-size: 0.9rem;
+}
+
+/* ============ INPUT FIELDS ============ */
+select,
+input[type="number"],
+input[type="text"],
+select#paymentMethod {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border-radius: 6px;
+  border: 1px solid #b58e54;
+  background-color: #fff9f0;
+  font-size: 0.9rem;
+  color: #3b2f2f;
+}
+
+select:focus,
+input:focus {
+  outline: none;
+  border: 1px solid #ffcf6c;
+  box-shadow: 0 0 5px rgba(255, 207, 108, 0.4);
+}
+
+/* ============ BUTTONS ============ */
+button {
+  margin-top: 10px;
+  background-color: #b58e54;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+button:hover {
+  background-color: #d4a24c;
+}
+
+/* ============ TOTAL AMOUNT ============ */
+.total {
+  font-weight: bold;
+  margin-top: 10px;
+  color: #ffd580;
+  font-size: 1rem;
+  text-align: right;
+}
+
+/* ============ CHECKOUT FORM ============ */
+#checkoutForm {
+  margin-top: 40px;
+  background-color: #4b3621;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+#checkoutForm input,
+#checkoutForm select {
+  margin-bottom: 12px;
+}
+
+#checkoutForm button {
+  width: 100%;
+  background-color: #b58e54;
+  font-size: 1rem;
+}
+
+#checkoutForm button:hover {
+  background-color: #d4a24c;
+}
+
+/* ============ RESPONSIVE DESIGN ============ */
+@media (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cart-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .cart-details {
+    width: 100%;
+    margin-top: 10px;
+  }
+}

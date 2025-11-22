@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard - MDAN Clothing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='user_dashboard.css') }}">
+  <script defer src="{{ url_for('static', filename='user_dashboard.js') }}"></script>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">MDAN CLOTHING</div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('clothes') }}">Clothes</a>
+      <a href="{{ url_for('shop') }}">Shop</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('cart') }}">Cart 🛒 (<span id="cartCount">0</span>)</a>
+      <a href="{{ url_for('checkout') }}">Checkout</a>
+    </div>
+    <div class="nav-logout">
+      <button onclick="logout()">Log Out</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <h1>Welcome, <span id="userName"></span>!</h1>
+
+    <!-- PROFILE SECTION -->
+    <div class="section">
+      <h2>Profile</h2>
+      <p><strong>Full Name:</strong> <span id="profileName"></span></p>
+      <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+      <p><strong>Contact:</strong> <span id="profileContact"></span></p>
+      <p><strong>Address:</strong> <span id="profileAddress"></span></p>
+      <button onclick="editProfile()">Edit Profile</button>
+      <button onclick="changePassword()">Change Password</button>
+    </div>
+
+    <!-- MY ORDERS -->
+    <div class="section">
+      <h2>My Orders</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Receipt</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTable"></tbody>
+      </table>
+    </div>
+
+    <!-- PAYMENT HISTORY -->
+    <div class="section">
+      <h2>Payment History</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Payment Method</th>
+          </tr>
+        </thead>
+        <tbody id="paymentsTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+    // Update cart count dynamically
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.getElementById('cartCount').textContent = cart.length;
+  </script>
+
+</body>
+</html>
